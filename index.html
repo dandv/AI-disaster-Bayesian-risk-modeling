@@ -100,10 +100,10 @@ details{border-top:1px solid var(--line);padding:12px 0}details>summary{font-siz
  <noscript>
   <p class="error">Enable JavaScript to edit the assumptions. These are the original scenario forecasts.</p>
   <div class="scroll-table" tabindex="0" role="region" aria-label="Default scenario results"><table>
-   <thead><tr><th scope="col">Scenario</th><th scope="col">Disaster · 1 yr</th><th scope="col">3 yrs</th><th scope="col">10 yrs</th><th scope="col">Loss of control · 1 yr</th><th scope="col">3 yrs</th><th scope="col">10 yrs</th></tr></thead>
-   <tbody><tr><th scope="row">Optimistic</th><td>0.08%</td><td>0.21%</td><td>0.50%</td><td>0.01%</td><td>0.03%</td><td>0.04%</td></tr>
-   <tr><th scope="row">Central</th><td>0.53%</td><td>1.7%</td><td>6.7%</td><td>0.20%</td><td>0.61%</td><td>2.2%</td></tr>
-   <tr><th scope="row">Pessimistic</th><td>3.6%</td><td>11.9%</td><td>44.8%</td><td>2.6%</td><td>9.2%</td><td>40.5%</td></tr></tbody>
+   <thead><tr><th scope="col">Scenario</th><th scope="col">Disaster · 1 yr</th><th scope="col">3 yrs</th><th scope="col">10 yrs</th><th scope="col">Loss of control · 1 yr</th><th scope="col">3 yrs</th></tr></thead>
+   <tbody><tr><th scope="row">Optimistic</th><td>0.08%</td><td>0.21%</td><td>0.50%</td><td>0.01%</td><td>0.03%</td></tr>
+   <tr><th scope="row">Central</th><td>0.53%</td><td>1.7%</td><td>6.7%</td><td>0.20%</td><td>0.61%</td></tr>
+   <tr><th scope="row">Pessimistic</th><td>3.6%</td><td>11.9%</td><td>44.8%</td><td>2.6%</td><td>9.2%</td></tr></tbody>
   </table></div>
  </noscript>
  <div class="tool" hidden id="interactive-tool">
@@ -116,15 +116,15 @@ details{border-top:1px solid var(--line);padding:12px 0}details>summary{font-siz
    <div class="live" aria-label="Selected scenario summary">
     <div class="metric"><span>Higher trajectory, posterior</span><strong class="value" id="posterior">—</strong></div>
     <div class="metric"><span>10-year disaster</span><strong class="value" id="disaster">—</strong></div>
-    <div class="metric loss"><span>10-year loss of control</span><strong class="value" id="loss">—</strong></div>
+    <div class="metric loss"><span>3-year loss of control</span><strong class="value" id="loss">—</strong></div>
    </div>
    <h3>Probability of at least one event</h3>
    <div class="scroll-table results" tabindex="0" role="region" aria-label="Scenario results"><table>
-     <thead><tr><th scope="col" rowspan="2">Scenario</th><th scope="colgroup" colspan="3">Large-scale disaster</th><th scope="colgroup" colspan="3">Sustained loss of control</th></tr><tr><th scope="col">1 yr</th><th scope="col">3 yrs</th><th scope="col">10 yrs</th><th scope="col">1 yr</th><th scope="col">3 yrs</th><th scope="col">10 yrs</th></tr></thead>
+     <thead><tr><th scope="col" rowspan="2">Scenario</th><th scope="colgroup" colspan="3">Large-scale disaster</th><th scope="colgroup" colspan="2">Sustained loss of control</th></tr><tr><th scope="col">1 yr</th><th scope="col">3 yrs</th><th scope="col">10 yrs</th><th scope="col">1 yr</th><th scope="col">3 yrs</th></tr></thead>
      <tbody id="scenario-results"></tbody>
    </table></div>
    <p class="small">Bars use a 0–100% scale. Forecasts run from November 23, 2026 to the matching dates in 2027, 2029 and 2036. The display precision is for comparing edits.</p>
-   <p><strong>Reading the presets.</strong> In the original central scenario, the evidence raises the higher-trajectory probability from 20% to 43.6%. The 10-year disaster forecast moves from 6.1% to 6.7%, and loss of control from 2.0% to 2.2%. Across the preset input ranges, changing the annual defensive trend alone moves the central 10-year forecasts by 4.73 and 3.89 percentage points, respectively. The second-largest driver is the malicious-operator disaster tail for the first outcome, and restoration of authority for the second.</p>
+   <p><strong>Reading the presets.</strong> The central scenario is a conditional forecast from subjective assumptions; the other scenarios illustrate alternative assumptions, not confidence bounds.</p>
    <h3 class="later">See each evidence update</h3>
    <div class="scroll-table" tabindex="0" role="region" aria-label="Evidence updates"><table><thead><tr><th scope="col">Evidence added</th><th scope="col">Conditional likelihood ratio</th><th scope="col">Higher trajectory</th></tr></thead><tbody id="updates"></tbody></table></div>
    <p class="small" id="prior-only"></p>
@@ -358,7 +358,7 @@ function renderScenarioTable() {
          label.append(badge);
       }
       for (const outcome of ['d', 'u']) {
-         for (const horizon of horizons) {
+         for (const horizon of outcome === 'u' ? horizons.slice(0, 2) : horizons) {
             const value = risk(assumptions[key], horizon, outcome);
             const cell = tableCell(row, pct(value));
             cell.className = 'pct';
@@ -379,7 +379,10 @@ function renderScenarioTable() {
 function renderSensitivity() {
    const scenario = assumptions[active];
    const outcome = $('s-outcome').value;
-   const horizon = Number($('s-horizon').value);
+   const horizonSelect = $('s-horizon');
+   horizonSelect.querySelector('option[value="10"]').disabled = outcome === 'u';
+   if (outcome === 'u' && horizonSelect.value === '10') horizonSelect.value = '3';
+   const horizon = Number(horizonSelect.value);
    const base = risk(scenario, horizon, outcome);
    const impacts = fields.map(function ([key, label, type]) {
       const values = [scenario[key], ...Object.values(defaults).map(function (preset) { return preset[key]; })];
@@ -411,7 +414,7 @@ function render() {
    const steps = updates(scenario);
    $('posterior').textContent = pct(steps.at(-1).probability);
    $('disaster').textContent = pct(risk(scenario, 10, 'd'));
-   $('loss').textContent = pct(risk(scenario, 10, 'u'));
+   $('loss').textContent = pct(risk(scenario, 3, 'u'));
    renderScenarioTable();
    $('updates').replaceChildren(...steps.map(function (step) {
       const row = document.createElement('tr');
@@ -420,9 +423,9 @@ function render() {
       tableCell(row, pct(step.probability));
       return row;
    }));
-   $('prior-only').textContent = 'With the same incident and defense assumptions but before these evidence updates, the 10-year forecasts are '
-      + pct(risk(scenario, 10, 'd', scenario.prior / 100)) + ' for disaster and '
-      + pct(risk(scenario, 10, 'u', scenario.prior / 100)) + ' for sustained loss of control.';
+   $('prior-only').textContent = 'With the same incident and defense assumptions but before these evidence updates, the 10-year forecast is '
+      + pct(risk(scenario, 10, 'd', scenario.prior / 100)) + ' for disaster; the 3-year forecast is '
+      + pct(risk(scenario, 3, 'u', scenario.prior / 100)) + ' for sustained loss of control.';
    renderSensitivity();
 }
 
