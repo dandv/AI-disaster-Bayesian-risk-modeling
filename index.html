@@ -97,15 +97,7 @@ details{border-top:1px solid var(--line);padding:12px 0}details>summary{font-siz
 <section id="calculator" class="section" aria-labelledby="calc-heading">
  <div class="text"><p class="kicker">Interactive model</p><h2 id="calc-heading">Change the assumptions</h2>
  <p>Compare all three scenarios below. Choose one to edit its prior, evidence likelihoods, incident assumptions, or defensive trajectory. A change takes effect as soon as you enter a valid value. The scenarios express different judgments about the same evidence. They have no probability weights.</p></div>
- <noscript>
-  <p class="error">Enable JavaScript to edit the assumptions. The interactive forecasts require JavaScript. The historical values below predate later revisions.</p>
-  <div class="scroll-table" tabindex="0" role="region" aria-label="Default scenario results"><table>
-   <thead><tr><th scope="col">Scenario</th><th scope="col">Disaster · 1 yr</th><th scope="col">3 yrs</th><th scope="col">10 yrs</th><th scope="col">Loss of control · 1 yr</th><th scope="col">3 yrs</th></tr></thead>
-   <tbody><tr><th scope="row">Optimistic</th><td>0.08%</td><td>0.21%</td><td>0.50%</td><td>0.01%</td><td>0.03%</td></tr>
-   <tr><th scope="row">Central</th><td>0.53%</td><td>1.7%</td><td>6.7%</td><td>0.20%</td><td>0.61%</td></tr>
-   <tr><th scope="row">Pessimistic</th><td>3.6%</td><td>11.9%</td><td>44.8%</td><td>2.6%</td><td>9.2%</td></tr></tbody>
-  </table></div>
- </noscript>
+ <noscript><p class="error">Enable JavaScript to calculate the current forecasts.</p></noscript>
  <div class="tool" hidden id="interactive-tool">
   <div class="tool-top">
    <div><label for="scenario">Scenario to edit</label><select id="scenario"><option value="optimistic">Optimistic</option><option value="central" selected>Central</option><option value="pessimistic">Pessimistic</option></select></div>
@@ -163,7 +155,7 @@ details{border-top:1px solid var(--line);padding:12px 0}details>summary{font-siz
   <div class="formula">risk(O, h | F=f) = 1 − ∏<sub>y=1…h</sub> ∏<sub>j</sub> [1 − p(O | F=f, j, y)]</div>
   <div class="formula">P(O by h | E) = w × risk(O, h | F=1) + (1 − w) × risk(O, h | F=0), with w = P(F | E)</div>
   <p>If a world is in the higher trajectory this year, it is still in that trajectory next year. Averaging annual probabilities before compounding would treat that uncertainty as fresh each year. Both outcomes share the latent trajectory and the intervention gates. The model gives their marginal probabilities and therefore supplies no “either outcome” probability by summation.</p>
-  <h3>Where this approximation can fail</h3>
+  <h3>Additional harm mechanisms</h3><p>Biological harm adds a provisional residual annual disaster hazard conditional on no original modeled disaster and on the trajectory. Multiply the original trajectory-specific survival by (1 − residual hazard) raised to the horizon, then average. No incremental biological disempowerment estimate has been adopted. Chemical, radiological and nuclear mechanisms remain unquantified, not zero. Mechanisms may occur under any of the three initiating actor categories; do not count overlapping cascades twice.</p><h3>Where this approximation can fail</h3>
   <ul>
    <li>Each path has one aggregated candidate indicator per year. The gates are judgments for that annual aggregate. Multiple incidents, cascading across actor paths, shared vendors and repeated waves can create extra dependence after conditioning on the trajectory. The survival product assumes the remaining conditional independence. A threshold-crossing incident that fits more than one path must get one initiating classification.</li>
    <li>The annual gates are indexed to the year of threshold crossing. The episode, intervention or initial deprivation may have begun earlier. This approximates the 90-day delay and omits an explicit queue of ongoing episodes. It forecasts whether the threshold is ever crossed by the deadline, even if humans regain control later.</li>
@@ -226,6 +218,7 @@ const groups = [
       description: 'Enter the chance of seeing each bundle in each trajectory. Use earlier bundles when judging the later pairs. Equal values make a bundle neutral.',
       fields: [['prior', 'Prior for the higher trajectory', 'probability', 'Belief before seeing the three evidence bundles.'], ...evidenceFields, ['extraLR', 'ARTEX conditional likelihood ratio', 'multiplier', 'Subjective incremental LR after earlier evidence; 1 means no update.']],
    },
+   { title: 'Biological residual hazard', description: 'Provisional additional annual disaster probability conditional on no original disaster and trajectory. Optimistic and pessimistic presets use the specified sensitivity endpoints, not measured estimates.', fields: [['bioLow', 'Lower trajectory residual annual disaster hazard', 'probability', 'Percent per year.'], ['bioHigh', 'Higher trajectory residual annual disaster hazard', 'probability', 'Percent per year.']] },
    ...paths.map(function (path) {
       return {
          title: path.name,
@@ -254,21 +247,21 @@ const groups = [
 
 const defaults = {
    optimistic: {
-      extraLR: 1, prior: 10, hfF: 48, hfN: 40, repF: 48, repN: 44, rdF: 48, rdN: 41,
+      bioLow: 0.025, bioHigh: 0.1, extraLR: 1, prior: 10, hfF: 48, hfN: 40, repF: 48, repN: 44, rdF: 48, rdN: 41,
       hinit: 16, haccess: 13, hdis: 5, hlose: 4, hboost: 1.35, hdrift: 1.02,
       ainit: 5, aaccess: 8, adis: 6, alose: 12, aboost: 1.65, adrift: 1.08,
       xinit: 12, xaccess: 7, xdis: 5, xlose: 3, xboost: 1.15, xdrift: 1.03,
       detect: 70, contain: 82, recover: 85, defend: 1.19,
    },
    central: {
-      extraLR: 1.2, prior: 20, hfF: 55, hfN: 35, repF: 50, repN: 40, rdF: 55, rdN: 35,
+      bioLow: 0.1, bioHigh: 0.4, extraLR: 1.2, prior: 20, hfF: 55, hfN: 35, repF: 50, repN: 40, rdF: 55, rdN: 35,
       hinit: 40, haccess: 30, hdis: 8, hlose: 8, hboost: 1.7, hdrift: 1.12,
       ainit: 12, aaccess: 15, adis: 10, alose: 22, aboost: 2.5, adrift: 1.22,
       xinit: 18, xaccess: 12, xdis: 9, xlose: 5, xboost: 1.35, xdrift: 1.11,
       detect: 60, contain: 75, recover: 70, defend: 1.06,
    },
    pessimistic: {
-      extraLR: 1, prior: 35, hfF: 65, hfN: 30, repF: 60, repN: 38, rdF: 62, rdN: 30,
+      bioLow: 0.3, bioHigh: 1.2, extraLR: 1, prior: 35, hfF: 65, hfN: 30, repF: 60, repN: 38, rdF: 62, rdN: 30,
       hinit: 38, haccess: 30, hdis: 13, hlose: 13, hboost: 2.4, hdrift: 1.21,
       ainit: 23, aaccess: 25, adis: 17, alose: 36, aboost: 4.4, adrift: 1.4,
       xinit: 28, xaccess: 17, xdis: 14, xlose: 9, xboost: 1.8, xdrift: 1.18,
@@ -333,6 +326,7 @@ function trajectoryRisk(scenario, high, horizon, outcome) {
          logSurvival += Math.log1p(-pass * impact);
       }
    }
+   if (outcome === 'd') logSurvival += horizon * Math.log1p(-(high ? scenario.bioHigh : scenario.bioLow) / 100);
    return logSurvival === 0 ? 0 : -Math.expm1(logSurvival);
 }
 
@@ -524,7 +518,7 @@ function renderDemo() {
 }
 
 function importSettings(payload) {
-   if (payload?.version !== 2 || !payload.scenarios) throw new Error('Use a version 2 assumptions export.');
+   if (payload?.version !== 3 || !payload.scenarios) throw new Error('Use a version 3 assumptions export.');
    const imported = structuredClone(defaults);
    for (const scenario of Object.keys(scenarios)) {
       for (const [key, label, type] of fields) {
@@ -553,7 +547,7 @@ $('reset').addEventListener('click', function () {
    setStatus(scenarios[active] + ' assumptions reset.');
 });
 $('save').addEventListener('click', function () {
-   const contents = JSON.stringify({ version: 2, scenarios: assumptions }, null, 2);
+   const contents = JSON.stringify({ version: 3, scenarios: assumptions }, null, 2);
    const url = URL.createObjectURL(new Blob([contents], { type: 'application/json' }));
    const link = document.createElement('a');
    link.href = url;
