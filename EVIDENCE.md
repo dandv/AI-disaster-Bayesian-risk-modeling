@@ -56,3 +56,16 @@ Central conditional LR 1.2, malicious-human initiation 25→35%, leverage 20→2
 ## 2026-11-23 — original baseline and prior evidence
 
 Original artifact's source list and evidence definitions are retained in Git history. Bundles: METR Hugging Face investigation/OpenAI disclosure; Anthropic replication; R&D acceleration. Other baseline: Project Sid, open weights and persuasion. Hackenburg et al. June 15 report (https://arxiv.org/html/2606.16475v1): reported four preregistered experiments, 18,978 conversations, 6,923 people; low-stakes donation findings and speed/length sensitivity limit transfer. Original model includes persuasion conceptually through leverage, but no separate measured gate from this study. No new independent LR; source details pending re-verification.
+
+
+## 2026-12-05 — FBI IC3 advisory I-120526-PSA
+
+Primary: https://www.ic3.gov/PSA/2026/PSA261205 (published Dec 5; activity since at least October). FBI reports agentic malicious campaigns across critical infrastructure sectors, involving ARTEX and other frameworks, and recommends automated containment because attack speed exceeds human-paced response. No campaign denominator, success rate, measured latency distribution, confirmed physical disruption or model-threshold disaster is supplied. Overlaps November ARTEX and GTIG; no additional trajectory LR (1.0). Proposed sensitivity only: central malicious initiation 45% and leverage 35% versus 40%/30%; no other gate changes. Not an empirical estimate or adopted revision. Joint gate rises 31.25% at lower trajectory year one. Exact existing-equation sensitivity (percent; columns initiation, leverage, disaster 1/3/10 years, disempowerment 1/3 years):
+
+| 40.0000 | 30.0000 | 1.1243 | 3.4554 | 12.1367 | 0.3038 | 0.9254 |
+| 45.0000 | 30.0000 | 1.1902 | 3.6421 | 12.6110 | 0.3236 | 0.9804 |
+| 40.0000 | 35.0000 | 1.2256 | 3.7593 | 13.0986 | 0.3343 | 1.0149 |
+| 45.0000 | 35.0000 | 1.3026 | 3.9767 | 13.6464 | 0.3575 | 1.0791 |
+| 50.0000 | 40.0000 | 1.5007 | 4.5494 | 15.2469 | 0.4171 | 1.2484 |
+
+Countermeasure: automated containment and architectural isolation; effectiveness not quantified. No independent misalignment update.
