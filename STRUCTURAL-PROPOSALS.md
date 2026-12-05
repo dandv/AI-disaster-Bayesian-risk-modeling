@@ -23,3 +23,8 @@ Use a common defensive state for model oversight and shared technology dependenc
 ## Biological, chemical, radiological and nuclear mechanisms
 
 The adopted provisional biological residual is conditional on no original disaster and on trajectory. Other mechanisms are explicitly unquantified; avoid assigning zero, summing overlapping cascades, or importing all-cause pandemic estimates as AI-enabled probabilities. No operational attack details are needed for forecasting. Preserve thresholds and actor attribution; include prevention, surveillance and recovery.
+
+
+## 2026-12-05 — Proposed offense–defense latency race
+
+For a cyber incident conditional on initiation and leverage, let A be time to consequential impact, D time to detection (infinity if never detected), C time from detection to effective containment (infinity if unsuccessful). Replace early escape gate 1-detect*contain with P(A <= D+C | initiation, leverage, trajectory, sector, year). This is a replacement, not an extra multiplier. Preserve the conditional disaster tail and restoration gates, recalibrating if impact definition changes. Model shared dependencies and correlated delays via joint distributions; distinguish automated and human-mediated defense, false positives and outages caused by defensive automation. Apply only to cyber mechanisms, not biological residual or unrelated paths. Baseline calibration must reproduce existing escape gate before varying latency; no numerical latency distribution inferred from FBI advisory. Collect paired incident timing, censored observations, sector coverage and defensive automation outcomes. Proposed, unparameterized.
