@@ -42,3 +42,7 @@ Central conditional LR 1.2; malicious-human initiation 25→35%, leverage 20→2
 ## 2026-11-23 — baseline
 
 Original model imported unchanged, SHA-256 8c70c4e5f74754cc261621501f9f0ecc27591bcf89d79ecf0a57816087e82245. Original source list retained in HTML and Git history. No human extinction outcome.
+
+
+## 2026-12-05 — Historical Evo 2 evidence
+Record Stanford August 2026 report of experimentally validated AI-assisted bacteriophage design as biological capability and therapeutic context. No independent LR or adopted hazard change; existing biological sensitivity range retained. Underlying paper not independently reviewed.
