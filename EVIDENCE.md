@@ -69,3 +69,8 @@ Primary: https://www.ic3.gov/PSA/2026/PSA261205 (published Dec 5; activity since
 | 50.0000 | 40.0000 | 1.5007 | 4.5494 | 15.2469 | 0.4171 | 1.2484 |
 
 Countermeasure: automated containment and architectural isolation; effectiveness not quantified. No independent misalignment update.
+
+
+## 2026-12-05 — Historical biological-design evidence (published 2026-08-06)
+
+Source: https://news.stanford.edu/stories/2026/08/evo-2-ai-tool-e-coli-killer-bacteriophages (Stanford institutional report, retrieved Dec 5; underlying paper not independently reviewed). Reports experimentally validated AI-assisted bacteriophage design for antibacterial research. This is evidence of real-world biological design capability and potential therapeutic benefit, not evidence of human-pathogen engineering, autonomous laboratory operation, or pandemic-scale harm. Human laboratory work and selection remain necessary in this study. Historical evidence predates November baseline; overlap with existing biological residual hazard assumptions is unresolved. Record as calibration context, not a new independent LR. No adopted numerical change; retain existing biological uncertainty range. Monitor peer-reviewed therapeutic efficacy, biosafety evaluations, screening and defensive research; distinguish laboratory proof of concept from clinical effectiveness.
