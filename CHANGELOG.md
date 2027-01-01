@@ -46,3 +46,18 @@ Original model imported unchanged, SHA-256 8c70c4e5f74754cc261621501f9f0ecc27591
 
 ## 2026-12-05 — Historical Evo 2 evidence
 Record Stanford August 2026 report of experimentally validated AI-assisted bacteriophage design as biological capability and therapeutic context. No independent LR or adopted hazard change; existing biological sensitivity range retained. Underlying paper not independently reviewed.
+
+
+## 2026-12-31 — December backlog reconciliation and proposal comparison
+
+Reconciled material conversation reports since Dec 5 with explicit historical/unverified status; reopened Anthropic Dec 10, OpenAI EIM-1 preliminary/final and METR Dec 22 primary sources. Complaint retrieval failed. EIM-1 final findings supersede preliminary autonomous-escape interpretation. No adopted gate, LR, outcome or horizon changes; no additional biological/chemical/radiological/nuclear estimates.
+
+Added separate interactive comparison cases for FBI gate sensitivity and Model 7 LR. Model 7 1.5 replaces the earlier 1.3 proposal, and is not compounded with Zero Energy or cryptography; equal LRs give identical forecasts, not independent confirmation. FBI replaces 40/30 with 45/35 only, no added LR. Version 3 export schema unchanged.
+
+| Comparison (not adopted except baseline) | Higher trajectory | Disaster Nov 2027 | Nov 2029 | Nov 2036 | Disempowerment Nov 2027 | Nov 2029 |
+|---|---:|---:|---:|---:|---:|---:|
+| Before / after adopted baseline | 48.0795% | 1.1243% | 3.4554% | 12.1367% | 0.3038% | 0.9254% |
+| FBI sensitivity | 48.0795% | 1.3026% | 3.9767% | 13.6464% | 0.3575% | 1.0791% |
+| Model 7 standalone LR 1.5 | 58.1420% | 1.1854% | 3.6361% | 12.6764% | 0.3168% | 0.9642% |
+
+All existing numerical regression checks and new proposal isolation/forecast checks executed against the edited HTML via a JavaScript harness, using the repository test bodies with equivalent assertions. Node's native runner and browser end-to-end tests were not executed. No full daily coverage audit claimed.

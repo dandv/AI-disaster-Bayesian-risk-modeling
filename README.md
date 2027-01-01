@@ -1,6 +1,6 @@
 # AI disaster Bayesian risk modeling
 
-Open `index.html` locally in a browser; no build, dependencies or server needed. The calculator is self-contained. Git history preserves the exact November 23 original and each later semantic revision. Current central forecast is the November 29 GTIG + provisional biological residual baseline. The December 1/2 LRs are comparison scenarios, not adopted defaults. See [CHANGELOG.md](CHANGELOG.md) for calculated snapshots, [EVIDENCE.md](EVIDENCE.md) for dated provenance, [STRUCTURAL-PROPOSALS.md](STRUCTURAL-PROPOSALS.md) for unquantified extensions and [AGENTS.md](AGENTS.md) for the recurring research protocol.
+Open `index.html` locally in a browser; no build, dependencies or server needed. The calculator is self-contained. Git history preserves the exact November 23 original and each later semantic revision. Current central forecast is the November 29 GTIG + provisional biological residual baseline. The December 1/2 LRs, FBI 45%/35% gate sensitivity and standalone Model 7 LR are comparison scenarios, not adopted defaults. See [CHANGELOG.md](CHANGELOG.md) for calculated snapshots, [EVIDENCE.md](EVIDENCE.md) for dated provenance, [STRUCTURAL-PROPOSALS.md](STRUCTURAL-PROPOSALS.md) for unquantified extensions and [AGENTS.md](AGENTS.md) for the recurring research protocol.
 
 ## Tests
 

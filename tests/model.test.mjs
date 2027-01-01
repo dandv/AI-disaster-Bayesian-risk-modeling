@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 // Test the actual self-contained browser calculator, not a parallel implementation.
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const source = html.split('<script>')[1].split('function tableCell')[0];
-const model = runInNewContext(source + '\n({ defaults, updates, oddsScale, trajectoryRisk, risk });', { structuredClone });
+const model = runInNewContext(source + '\n({ defaults, updates, oddsScale, trajectoryRisk, risk, proposalCases });', { structuredClone });
 const central = model.defaults.central;
 function close(actual, expected) {
    assert.ok(Math.abs(actual - expected) < 1e-12, `${actual} != ${expected}`);
@@ -55,4 +55,26 @@ test('all presets finite, bounded, nondecreasing across allowed horizons', funct
          }
       }
    }
+});
+
+
+test('FBI and Model 7 proposal cases are isolated, do not mutate defaults, and reproduce forecasts', function () {
+   const original = JSON.stringify(central);
+   const cases = model.proposalCases(central);
+   assert.equal(cases.length, 5);
+   const fbi = cases.find(function (item) { return item.label === 'FBI gate sensitivity only'; });
+   const model7 = cases.find(function (item) { return item.label === 'Model 7 alone (alternative)'; });
+   assert.equal(fbi.lr, 1);
+   assert.equal(fbi.scenario.hinit, 45);
+   assert.equal(fbi.scenario.haccess, 35);
+   assert.equal(model7.lr, 1.5);
+   assert.equal(model7.scenario.hinit, 40);
+   assert.equal(model7.scenario.haccess, 30);
+   forecasts(fbi.scenario, fbi.lr).forEach(function (value, i) {
+      close(value, [0.480794701986755, 0.01302567339451718, 0.03976745348330472, 0.13646375907360261, 0.003574616501818514, 0.010790812344413602][i]);
+   });
+   forecasts(model7.scenario, model7.lr).forEach(function (value, i) {
+      close(value, [0.5814201815269621, 0.011854436924251152, 0.03636138291748592, 0.12676440322450097, 0.0031679875629883033, 0.00964155584342964][i]);
+   });
+   assert.equal(JSON.stringify(central), original);
 });

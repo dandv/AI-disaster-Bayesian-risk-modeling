@@ -117,8 +117,8 @@ details{border-top:1px solid var(--line);padding:12px 0}details>summary{font-siz
    </table></div>
    <p class="small">Bars use a 0–100% scale. Forecasts run from November 23, 2026 to the matching dates in 2027, 2029 and 2036. The display precision is for comparing edits.</p>
    <p><strong>Reading the presets.</strong> The central scenario is a conditional forecast from subjective assumptions; the other scenarios illustrate alternative assumptions, not confidence bounds.</p>
-   <h3 class="later">Proposed trajectory updates (not adopted)</h3>
-   <p class="small">Central assumptions as currently edited, with additional subjective conditional LRs: Zero Energy 1.5; NSA cryptography bundle 1.2 conditional on Zero Energy. No simultaneous gate change. These illustrative alternatives do not modify the adopted presets.</p>
+   <h3 class="later">Proposed trajectory and gate sensitivities (not adopted)</h3>
+   <p class="small">Each row starts from the current central settings. Zero Energy (LR 1.5) and its conditional cryptography follow-up (LR 1.2) retain their original proposal. Anthropic Model 7 (LR 1.5) is a separate alternative, not compounded with either cyber bundle. FBI sensitivity replaces malicious-human initiation and leverage with 45% and 35%, respectively, without a new LR. No row modifies the adopted presets.</p>
    <div class="scroll-table" tabindex="0" role="region" aria-label="Proposed central forecasts"><table><thead><tr><th scope="col">Case</th><th scope="col">Higher trajectory</th><th scope="col">Disaster 2027</th><th scope="col">2029</th><th scope="col">2036</th><th scope="col">Loss 2027</th><th scope="col">2029</th></tr></thead><tbody id="proposed-results"></tbody></table></div>
    <h3 class="later">See each evidence update</h3>
    <div class="scroll-table" tabindex="0" role="region" aria-label="Evidence updates"><table><thead><tr><th scope="col">Evidence added</th><th scope="col">Conditional likelihood ratio</th><th scope="col">Higher trajectory</th></tr></thead><tbody id="updates"></tbody></table></div>
@@ -338,6 +338,16 @@ function risk(scenario, horizon, outcome, weight = updates(scenario).at(-1).prob
       + (1 - weight) * trajectoryRisk(scenario, false, horizon, outcome);
 }
 
+function proposalCases(scenario) {
+   return [
+      { label: 'Current central settings', scenario, lr: 1 },
+      { label: 'Zero Energy only', scenario, lr: 1.5 },
+      { label: 'Zero Energy + cryptography', scenario, lr: 1.5 * 1.2 },
+      { label: 'Model 7 alone (alternative)', scenario, lr: 1.5 },
+      { label: 'FBI gate sensitivity only', scenario: { ...scenario, hinit: 45, haccess: 35 }, lr: 1 },
+   ];
+}
+
 function tableCell(row, value, header = false) {
    const cell = document.createElement(header ? 'th' : 'td');
    if (header) cell.scope = 'row';
@@ -379,15 +389,14 @@ function renderScenarioTable() {
 function renderProposals() {
    const scenario = assumptions.central;
    const prior = updates(scenario).at(-1).probability;
-   const cases = [['Current central settings', 1], ['Zero Energy only', 1.5], ['Zero Energy + cryptography', 1.5 * 1.2]];
-   $('proposed-results').replaceChildren(...cases.map(function ([label, lr]) {
+   $('proposed-results').replaceChildren(...proposalCases(scenario).map(function ({ label, scenario: candidate, lr }) {
       const row = document.createElement('tr');
       const posterior = oddsScale(prior, lr);
       tableCell(row, label, true);
       tableCell(row, pct(posterior));
       for (const outcome of ['d', 'u']) {
          for (const horizon of outcome === 'u' ? horizons.slice(0, 2) : horizons) {
-            tableCell(row, pct(risk(scenario, horizon, outcome, posterior)));
+            tableCell(row, pct(risk(candidate, horizon, outcome, posterior)));
          }
       }
       return row;
